@@ -1,0 +1,37 @@
+[
+  {
+    "project": "azalea",
+    "tag": "v0.2.0",
+    "date": "2026-12-27T09:29:58Z",
+    "url": "https://github.com/poryatlas/azalea.nvim/releases/tag/v0.2.0",
+    "title": "C/C++ and Git over SSH"
+  },
+  {
+    "project": "azalea",
+    "tag": "v0.1.0",
+    "date": "2026-12-27T03:42:38Z",
+    "url": "https://github.com/poryatlas/azalea.nvim/releases/tag/v0.1.0",
+    "title": "Native Neovim over SSH"
+  },
+  {
+    "project": "devon",
+    "tag": "v0.2.1",
+    "date": "2026-12-26T14:25:29Z",
+    "url": "https://github.com/poryatlas/devon.nvim/releases/tag/v0.2.1",
+    "title": "Terminal prompt input fix"
+  },
+  {
+    "project": "devon",
+    "tag": "v0.2.0",
+    "date": "2026-12-20T02:37:05Z",
+    "url": "https://github.com/poryatlas/devon.nvim/releases/tag/v0.2.0",
+    "title": "Previews and telemetry (API level 2)"
+  },
+  {
+    "project": "devon",
+    "tag": "v0.1.0",
+    "date": "2026-12-19T13:54:16Z",
+    "url": "https://github.com/poryatlas/devon.nvim/releases/tag/v0.1.0",
+    "title": "Base UI (API level 1)"
+  }
+]
