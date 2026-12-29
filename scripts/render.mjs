@@ -1,6 +1,7 @@
 import { dirname, relative } from 'node:path/posix'
 import { esc, prefix, postPath, site } from './content.mjs'
 import { projects, project, repository } from '../src/projects.mjs'
+import { activityPage } from './activity-page.mjs'
 
 const personal = 'https://github.com/poryatlas'
 const moon = '<path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a8.8 8.8 0 1 0 10.6 10.6Z"/>'
@@ -10,7 +11,7 @@ const out = '<path d="M5 19 19 5M6 5h13v13"/>'
 const icon = (path, cls = '') => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`
 export const current = data => data.filter((r, i) => data.findIndex(a => a.project === r.project) === i)
 
-export function render({ file, lang, allNotes, releases, note, selected }) {
+export function render({ file, lang, allNotes, releases, note, selected, history }) {
   const notes = allNotes.filter(n => n.lang === lang)
   const zh = lang === 'zh'
   const t = (en, cn) => zh ? cn : en
@@ -23,6 +24,8 @@ export function render({ file, lang, allNotes, releases, note, selected }) {
   const art = p => asset('art/' + p)
   const writing = 'writing/index.html'
   const archive = 'updates/index.html'
+  const activity = 'activity/index.html'
+  const activityTitle = t('Activity', '动态')
   const work = p => 'projects/' + p.id + '/index.html'
   const projectsTitle = t('Projects', '项目')
   const notesTitle = t('Writing', '手记')
@@ -37,7 +40,7 @@ export function render({ file, lang, allNotes, releases, note, selected }) {
   const theme = `<button type="button" id="theme" aria-label="${t('Night mode', '夜间模式')}" aria-pressed="false">${icon(moon, 'moon')}${icon(sun, 'sun')}</button>`
   const header = `<header>
     <a class="brand" href="${link(main)}"><img src="${asset('mark.svg')}" width="35" height="35" alt="Pory Atlas"></a>
-    <nav>${nav(main, projectsTitle, file === main || !!selected)}${notes.length ? nav(writing, notesTitle, isWriting) : ''}${nav(archive, releasesTitle, file === archive)}</nav>
+    <nav>${nav(main, projectsTitle, file === main || !!selected)}${notes.length ? nav(writing, notesTitle, isWriting) : ''}${nav(archive, releasesTitle, file === archive)}${nav(activity, activityTitle, file === activity)}</nav>
     <div class="tools"><a class="git" href="${personal}">GitHub ${icon(out)}</a>${toggle}${theme}</div>
   </header>`
   const footer = `<footer><a href="${link(main)}">Pory Atlas</a>
@@ -57,6 +60,10 @@ export function render({ file, lang, allNotes, releases, note, selected }) {
       <p>${esc(r.title)}</p>${date(r.date)}</div>${icon(out)}</a>`
   }).join('')
   const latest = `<section>${section(t('Latest releases', '最近发布'))}${rows(current(releases).slice(0, 3))}${more(archive, t('All releases', '全部版本'))}</section>`
+  const chart = `<section class="activity-card">${section(t('Project activity', '项目动态'))}
+    <a href="${link(activity)}"><img src="${link('activity-small.svg')}" width="960" height="682"
+      alt="${t('Daily non-merge commits on main for the past 28 days', '近 28 天各项目主分支的每日提交，不含合并提交')}"></a>
+    ${more(activity, t('View commits', '查看提交'))}</section>`
   const listing = projects.map(p => `<a class="project" href="${link(work(p))}">
     ${emblem(p)}<div><h3>${p.name}</h3><span class="tag">${p.language}</span><p>${p[lang]}</p></div><span class="arrow" aria-hidden="true">→</span></a>`).join('')
   const stamps = `<nav class="stamps" aria-label="${projectsTitle}">${projects.map(p => `<a href="${link(work(p))}"${p === selected ? ' aria-current="page"' : ''}>${emblem(p)}<span>${p.name.replace('.nvim', '')}</span></a>`).join('')}</nav>`
@@ -78,6 +85,9 @@ export function render({ file, lang, allNotes, releases, note, selected }) {
       ${versions.length ? `<div class="versions">${section(releasesTitle)}${rows(versions)}</div>` : ''}</section>
       <aside>${related.length ? section(t('Related writing', '相关手记')) + entries(related) : section(projectsTitle) + stamps}</aside></div>
       ${related.length ? stamps : ''}`
+  } else if (file === activity) {
+    title = activityTitle
+    body = activityPage({ history, t, date, asset })
   } else if (file === archive) {
     title = releasesTitle
     body = `<div class="archive"><h1>${t('Release archive', '版本记录')}</h1>${section(t('GitHub Releases', 'GitHub 正式版本'))}${rows(releases)}</div>${stamps}`
@@ -87,14 +97,15 @@ export function render({ file, lang, allNotes, releases, note, selected }) {
   } else {
     title = projectsTitle
     body = `<h1 class="sr">Pory Atlas</h1>${hero}<div class="split"><section>${section(t('Projects', '项目'), '<span>' + String(projects.length).padStart(2, '0') + '</span>')}${listing}</section>
-      <aside>${notes.length ? `<section>${section(t('Field notes', '手记'))}${entries(notes.slice(0, 1))}${more(writing, t('All writing', '全部手记'))}</section>` : ''}${latest}</aside></div>`
+      <aside>${notes.length ? `<section>${section(t('Field notes', '手记'))}${entries(notes.slice(0, 1))}${more(writing, t('All writing', '全部手记'))}</section>` : ''}${latest}${chart}</aside></div>`
   }
   return `<!doctype html>
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Pory Atlas</title>
 <link rel="canonical" href="${site + page.replace(/index\.html$/, '')}"><link rel="alternate" type="application/rss+xml" title="Pory Atlas" href="${link('feed.xml')}">
 <link rel="icon" href="${asset('mark.svg')}"><link rel="stylesheet" href="${asset('site.css')}">
-<script src="${asset('theme.js')}" defer></script></head>
+<script src="${asset('theme.js')}" defer></script>
+${file === activity ? `<script src="${asset('activity.js')}" defer></script>` : ''}</head>
 <body><a class="skip" href="#content">${t('Skip to content', '跳到正文')}</a>
 <div class="sheet">${header}<main id="content">${body}</main>${footer}</div></body></html>`
 }

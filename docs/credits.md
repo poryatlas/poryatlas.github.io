@@ -2,6 +2,12 @@
 
 The [Pory Atlas art register](https://github.com/poryatlas/poryatlas/blob/fd65c8c0832ef86fd9b7f7397616969817ee696d/docs/ARTWORK.md) records the foregrounds, generated backgrounds and source artwork. The site preserves the full compositions. The day and night headers are WebP encodings of the profile PNGs at 2172 × 724. The five standard emblems are the profile SVGs. The navigation seal redraws the four-point star and waves. Release marks use new SVG paths.
 
+The [activity chart](../scripts/activity-chart.mjs) draws its mountains, birds, lighthouse and sky directly in SVG. The foreground ridge and project rows use public commit counts. Titles and links on the activity page come from the same repositories. The Chinese charts embed a [Noto Sans SC subset](../src/chart-sc.woff2) and its [license](../public/fonts/noto-sc-OFL.txt). To regenerate the subset with FontTools and Brotli, run the following command from the site root.
+
+```sh
+pyftsubset public/fonts/noto-sc-400.woff2 --text='次提交个活跃日不含合并' --flavor=woff2 --output-file=src/chart-sc.woff2
+```
+
 | Project | Banner source |
 | --- | --- |
 | LapraShift | [Lapras and a lighthouse](https://github.com/poryatlas/laprashift/blob/142fb215592d230b96b811382fd06ca2476bfd94/docs/assets/laprashift-banner.webp) |
