@@ -10,6 +10,6 @@ For draft handling, run `npm run preview` with a harmless local note. Verify it 
 
 ## Network and review
 
-Only run `npm run refresh` when checking live GitHub releases. Follow the [snapshot recovery instructions](README.md#open-the-site-locally) and review the diff before including data changes. Report local tests, network checks and hosted CI separately, including failures, retries and skipped checks.
+Only run `npm run refresh` when checking live GitHub releases and commit history. Check a sample date against the linked commits. Confirm that chart and calendar totals match for the same 28 days. Follow the [snapshot recovery instructions](README.md#open-the-site-locally) and review the diff before including data changes. Report local tests, network checks and hosted CI separately, including failures, retries and skipped checks.
 
 Keep both READMEs and relevant tests current for user-facing changes. Update the writing guide for format changes and credits for new assets. Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and report sensitive issues [privately](SECURITY.md).

@@ -2,12 +2,15 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { dirname, join } from 'node:path'
 import { projects, project } from '../src/projects.mjs'
 import { esc, languages, loadNotes, postPath, prefix, rss } from './content.mjs'
+import { series, chart } from './activity-chart.mjs'
 import { current, render } from './render.mjs'
 
 const preview = process.argv.includes('--preview')
 const dest = preview ? 'preview' : 'dist'
 const allNotes = loadNotes(preview)
 const releases = JSON.parse(readFileSync('src/releases.json', 'utf8'))
+const history = JSON.parse(readFileSync('src/activity.json', 'utf8'))
+const chartData = series(history)
 rmSync(dest, { recursive: true, force: true })
 function write(file, source) {
   const path = join(dest, file)
@@ -40,11 +43,15 @@ for (const lang of languages) {
   const notes = allNotes.filter(n => n.lang === lang)
   const put = (file, data) => write(prefix(lang) + file, data)
   function page(file, options = {}) {
-    put(file, render({ file, lang, releases, allNotes, ...options }))
+    put(file, render({ file, lang, releases, history, allNotes, ...options }))
   }
   page('index.html')
   page('writing/index.html')
   page('updates/index.html')
+  page('activity/index.html')
+  for (const theme of ['light', 'dark', 'small']) {
+    put('activity-' + theme + '.svg', chart(chartData, theme, lang))
+  }
   for (const selected of projects) page('projects/' + selected.id + '/index.html', { selected })
   for (const note of notes) page(postPath(note), { note })
   put('feed.xml', rss(notes, lang))

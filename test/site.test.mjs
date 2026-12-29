@@ -38,6 +38,7 @@ test('standalone bilingual build and local preview keep separate outputs', t => 
   for (const f of readdirSync('public', { recursive:true, withFileTypes:true })) {
     if (f.isFile()) write(join(f.parentPath, f.name), '')
   }
+  write('src/activity.json', readFileSync('src/activity.json'))
   write('src/releases.json', readFileSync('src/releases.json'))
   write('content/first.en.md', sample)
   write('.local/notes/hidden.en.md', sample.replace('A & B', 'Only a draft'))

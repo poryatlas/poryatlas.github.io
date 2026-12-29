@@ -4,3 +4,4 @@ preview/
 .local/
 .DS_Store
 src/releases.tmp
+src/activity.tmp
