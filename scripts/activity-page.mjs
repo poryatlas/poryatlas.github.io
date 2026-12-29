@@ -2,14 +2,14 @@ import { esc } from './content.mjs'
 import { project, projects, repository } from '../src/projects.mjs'
 
 // Leave all days and their original commit links browsable without JavaScript.
-export function activityPage({ history, t, date, asset }) {
+export function activityPage({ history, t, date, emblem }) {
   const { through, commits } = history
   const byDay = Map.groupBy(commits, c => c.date)
   const groups = [...byDay].map(([day, items]) => {
     const links = items.map(c => {
       const p = project(c.project)
       return `<a class="commit" data-project="${p.id}" href="${repository(p)}/commit/${esc(c.sha)}">
-        <img alt="" width="32" height="32" src="${asset('art/' + p.id + '.svg')}">
+        ${emblem(p, 32)}
         <div><b>${p.name}</b> <code>${esc(c.sha.slice(0, 7))}</code><p>${esc(c.title)}</p></div></a>`
     }).join('')
     return `<section data-day="${day}"><h2 tabindex="-1">${date(day)} <span>${items.length}</span></h2>${links}</section>`

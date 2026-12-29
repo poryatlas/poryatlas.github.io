@@ -45,13 +45,18 @@ test('empty and quiet windows never invent peaks or use stale dates', () => {
 
 test('each edition has a self-contained activity page with escaped public titles and canonical links', () => {
   const sha = 'a'.repeat(40), title = 'Title <script> & "text"'
-  const history = { through, commits: [{ project: 'sheba', date: through, title, sha }] }
+  const history = { through, commits: [{ project: 'alola', date: through, title, sha }] }
   for (const lang of ['en', 'zh']) {
     const options = { lang, history, allNotes: [], releases: [] }
     const home = render({ ...options, file: 'index.html' })
     const page = render({ ...options, file: 'activity/index.html' })
     assert.match(home, /href="activity\/index.html"><img src="activity-small.svg"/)
-    assert.ok(page.includes('href="https://github.com/poryatlas/sheba/commit/' + sha + '"'))
+    assert.ok(page.includes('href="https://github.com/poryatlas/alola/commit/' + sha + '"'))
+    const svg = chart(series(history), 'small', lang)
+    const [size] = svg.match(/width="960" height="\d+"/)
+    assert.ok(home.includes(`src="activity-small.svg" ${size}`))
+    assert.match(page, /<option value="alola">Alola<\/option>/)
+    assert.match(page, /source data-scene [^>]*alola-moon\.svg"><img width="32" [^>]*alola\.svg"/)
     assert.match(page, /Title &lt;script&gt; &amp; &quot;text&quot;/)
     assert.match(page, /<select id="period"/)
     assert.match(page, /data-day="2027-01-10"/)

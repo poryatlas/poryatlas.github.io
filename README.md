@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Pory Atlas](https://poryatlas.github.io/) brings together five developer tools, their releases and project notes. Start with a project to find its repository and related writing.
+[Pory Atlas](https://poryatlas.github.io/) brings together six projects, their releases and project notes. Compare the same Lua example in the Sun and Moon palettes on the [Alola design preview](https://poryatlas.github.io/projects/alola/). Start with a project to find its repository and related writing.
 
 The mountain chart shows 28 full UTC days of commits. [Project activity](https://poryatlas.github.io/activity/) lets you choose a project and a window of 7, 28 or 90 days. Select a date to open the original commits on GitHub. Counts cover all authors on each public `main` branch and exclude merges.
 

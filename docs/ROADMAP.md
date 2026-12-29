@@ -2,7 +2,7 @@
 
 ## Project directory
 
-The first edition opens on five projects. Readers can browse individual illustrations, open repositories and follow published releases. The local preview includes draft notes and the public build omits them.
+The site opens on the project list. Readers can browse individual illustrations, open repositories and follow published releases. The local preview includes draft notes and the public build omits them.
 
 ## First publication
 

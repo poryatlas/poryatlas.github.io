@@ -1,6 +1,7 @@
 import { dirname, relative } from 'node:path/posix'
 import { esc, prefix, postPath, site } from './content.mjs'
 import { projects, project, repository } from '../src/projects.mjs'
+import { chartLayout } from './activity-chart.mjs'
 import { activityPage } from './activity-page.mjs'
 
 const personal = 'https://github.com/poryatlas'
@@ -33,7 +34,14 @@ export function render({ file, lang, allNotes, releases, note, selected, history
   const isWriting = file === writing || !!note
   const main = 'index.html'
   const date = d => `<time datetime="${esc(d)}">${new Date(d).toLocaleDateString(t('en-GB', 'zh-CN'), {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'})}</time>`
-  const emblem = p => `<img width="52" height="52" src="${art(p.id + '.svg')}" alt="">`
+  const tag = p => p.stage?.[lang] ?? p.language
+  const artwork = (p, ext, width, height, alt) => {
+    const img = `<img width="${width}" height="${height}" src="${art(p.id + ext)}" alt="${esc(alt)}">`
+    return p.darkArt
+      ? `<picture><source data-scene media="(prefers-color-scheme: dark)" srcset="${art(p.darkArt + ext)}">${img}</picture>`
+      : img
+  }
+  const emblem = (p, size = 52) => artwork(p, '.svg', size, size, '')
   const section = (text, tail = '') => `<div class="label"><h2>${text}</h2><i></i>${tail}</div>`
   const nav = (href, name, active) => `<a href="${link(href)}"${active ? ' aria-current="page"' : ''}>${name}</a>`
   const toggle = altPath ? `<a class="lang" href="${altPath}" lang="${t('zh-CN', 'en')}" hreflang="${t('zh-CN', 'en')}">${t('中文', 'EN')}</a>` : ''
@@ -61,11 +69,11 @@ export function render({ file, lang, allNotes, releases, note, selected, history
   }).join('')
   const latest = `<section>${section(t('Latest releases', '最近发布'))}${rows(current(releases).slice(0, 3))}${more(archive, t('All releases', '全部版本'))}</section>`
   const chart = `<section class="activity-card">${section(t('Project activity', '项目动态'))}
-    <a href="${link(activity)}"><img src="${link('activity-small.svg')}" width="960" height="682"
+    <a href="${link(activity)}"><img src="${link('activity-small.svg')}" width="960" height="${chartLayout(projects.length, true).height}"
       alt="${t('Daily non-merge commits on main for the past 28 days', '近 28 天各项目主分支的每日提交，不含合并提交')}"></a>
     ${more(activity, t('View commits', '查看提交'))}</section>`
   const listing = projects.map(p => `<a class="project" href="${link(work(p))}">
-    ${emblem(p)}<div><h3>${p.name}</h3><span class="tag">${p.language}</span><p>${p[lang]}</p></div><span class="arrow" aria-hidden="true">→</span></a>`).join('')
+    ${emblem(p)}<div><h3>${p.name}</h3><span class="tag">${tag(p)}</span><p>${p[lang]}</p></div><span class="arrow" aria-hidden="true">→</span></a>`).join('')
   const stamps = `<nav class="stamps" aria-label="${projectsTitle}">${projects.map(p => `<a href="${link(work(p))}"${p === selected ? ' aria-current="page"' : ''}>${emblem(p)}<span>${p.name.replace('.nvim', '')}</span></a>`).join('')}</nav>`
   let body, title
   if (note) {
@@ -79,15 +87,22 @@ export function render({ file, lang, allNotes, releases, note, selected, history
     const related = notes.filter(n => n.tags.includes(selected.id))
     const versions = releases.filter(r => r.project === selected.id)
     const home = repository(selected)
-    body = `<h1 class="hero"><img src="${art(selected.id + '.webp')}" width="2172" height="724" alt="${title} — ${selected.scene[zh ? 1 : 0]}"></h1>
-      <div class="split"><section>${section(selected.language)}<p class="intro">${selected[lang]}</p>
+    const study = selected.id === 'alola' ? `<section>${section(t('Palette study', '配色试样'))}
+      <p>${t('Sun and Moon show the same Lua snippet and diff. These are design previews. No theme is available to install yet.', '日版和月版展示同一段 Lua 代码及其改动。两图均为设计样稿，暂未发布可安装的主题。')}</p>
+      <a class="more" href="${home}/blob/main/docs/PALETTE${t('', '.zh-CN')}.md">${t('View palette roles and values', '查看配色用途与色值')} ${icon(out)}</a></section>` : ''
+    const samples = study ? `<div class="samples">
+      <img width="388" height="268" src="${art('alola-sample-sun.svg')}" alt="${t('Alola Sun · Lua and diff on warm ivory', 'Alola 日版 · 米白底色上的 Lua 代码和增删行')}">
+      <img width="388" height="268" src="${art('alola-sample-moon.svg')}" alt="${t('Alola Moon · Lua and diff on deep blue', 'Alola 月版 · 深蓝底色上的 Lua 代码和增删行')}"></div>` : ''
+    const writingLinks = related.length ? section(t('Related writing', '相关手记')) + entries(related) : ''
+    body = `<h1 class="hero">${artwork(selected, '.webp', 2172, 724, title + ' — ' + selected.scene[zh ? 1 : 0])}</h1>
+      <div class="split"><section>${section(tag(selected))}<p class="intro">${selected[lang]}</p>
       <a class="more" href="${home + t('', '/blob/main/README.zh-CN.md')}">${t('Open on GitHub', '在 GitHub 查看')} ${icon(out)}</a>
       ${versions.length ? `<div class="versions">${section(releasesTitle)}${rows(versions)}</div>` : ''}</section>
-      <aside>${related.length ? section(t('Related writing', '相关手记')) + entries(related) : section(projectsTitle) + stamps}</aside></div>
-      ${related.length ? stamps : ''}`
+      <aside>${study || writingLinks || section(projectsTitle) + stamps}</aside></div>
+      ${samples}${study ? writingLinks : ''}${study || writingLinks ? stamps : ''}`
   } else if (file === activity) {
     title = activityTitle
-    body = activityPage({ history, t, date, asset })
+    body = activityPage({ history, t, date, emblem })
   } else if (file === archive) {
     title = releasesTitle
     body = `<div class="archive"><h1>${t('Release archive', '版本记录')}</h1>${section(t('GitHub Releases', 'GitHub 正式版本'))}${rows(releases)}</div>${stamps}`

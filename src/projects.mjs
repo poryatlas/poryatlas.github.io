@@ -20,6 +20,12 @@ export const projects = [
     zh: '用纯 Lua 为 Neovim 插件构建表格、树形视图和日志窗口。',
     scene: ['Beldum above the roof of Devon Corporation', '铁哑铃悬在得文公司楼顶']
   }, {
+    id: 'alola', name: 'Alola', repo: 'alola', stage: { en: 'Design', zh: '设计中' },
+    en: 'Compare Sun and Moon palettes for Neovim, T3 Code and Pi.',
+    zh: '对比为 Neovim、T3 Code 和 Pi 设计的日月配色。',
+    darkArt: 'alola-moon',
+    scene: ['A fan dancer overlooking terraced fields and a volcano', '舞者手执折扇，远眺梯田与火山']
+  }, {
     id: 'sheba', name: 'Sheba', repo: 'sheba', language: 'Python',
     en: 'Manage models, skills and MCP servers for Codex and Pi across projects.',
     zh: '按项目管理 Codex 和 Pi 的模型、技能和 MCP 服务器。',
