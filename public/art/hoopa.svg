@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" fill="#102f4b" stroke-linejoin="round" stroke-linecap="round" role="img">
+<title>Hoopa · Portal</title>
+<defs><clipPath id="hoopa-field"><circle cx="128" cy="128" r="118"/></clipPath></defs>
+<circle cx="128" cy="128" r="126" fill="#fff1d5"/>
+<circle cx="128" cy="128" r="121" fill="none" stroke="#102f4b" stroke-width="6"/>
+<g clip-path="url(#hoopa-field)">
+<circle cx="128" cy="134" r="88" fill="none" stroke="#102f4b" stroke-width="14"/>
+<circle cx="128" cy="134" r="76" fill="none"/>
+<path d="M61 98 91 109 89 131 51 118Z" fill="#102f4b"/>
+<g transform="rotate(35 57 106)">
+<ellipse cx="57" cy="106" rx="38" ry="16" fill="#102f4b" stroke="#fff1d5" stroke-width="4"/>
+<ellipse cx="57" cy="106" rx="31" ry="9" fill="#fff1d5"/>
+</g>
+<path d="M52 111C39 97 41 72 63 48Q58 77 84 101L85 117Z" fill="#102f4b" stroke="#102f4b" stroke-width="3"/>
+<g transform="rotate(35 57 106)">
+<path d="M19 106C19 127 95 127 95 106L88 106C88 116 26 116 26 106Z" fill="#102f4b" stroke="#fff1d5" stroke-width="3.3"/>
+<path d="M18 106C18 128 96 128 96 106L86 106C86 115 28 115 28 106Z" fill="#214c69" stroke="#102f4b" stroke-width="1.8"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 98 91 109 89 131 51 118Z" fill="#102f4b"/>
+<g transform="rotate(35 57 106)">
+<ellipse cx="57" cy="106" rx="38" ry="16" fill="#102f4b" stroke="#fff1d5" stroke-width="4"/>
+<ellipse cx="57" cy="106" rx="31" ry="9" fill="#fff1d5"/>
+</g>
+<path d="M52 111C39 97 41 72 63 48Q58 77 84 101L85 117Z" fill="#102f4b" stroke="#102f4b" stroke-width="3"/>
+
+<g transform="rotate(35 57 106)">
+<path d="M19 106C19 127 95 127 95 106L88 106C88 116 26 116 26 106Z" fill="#102f4b" stroke="#fff1d5" stroke-width="3.3"/>
+<path d="M18 106C18 128 96 128 96 106L86 106C86 115 28 115 28 106Z" fill="#214c69" stroke="#102f4b" stroke-width="1.8"/>
+</g>
+</g>
+<path d="M108 75C89 55 107 39 124 36C133 34 143 34 141 23Q158 33 146 50Q155 47 156 39Q168 58 149 75Z" fill="#c34430" stroke="#102f4b" stroke-width="5.4"/>
+<path d="M128 71C163 71 191 94 192 127C193 161 164 190 128 190C92 190 63 161 64 127C65 94 93 71 128 71Z" fill="#fff1d5" stroke="#102f4b" stroke-width="8"/>
+<path d="M65 120Q73 156 99 163Q128 177 157 163Q183 156 191 120Q186 166 153 184L128 190 99 181Q68 160 65 120Z" fill="#92b4bd"/>
+<path d="M66 122C70 51 185 51 190 122Q174 118 167 107C151 111 138 99 128 85Q108 112 88 107Q82 119 66 122Z" fill="#102f4b"/>
+<path d="M78 98Q88 81 121 79Q97 108 78 98ZM178 98Q168 81 135 79Q159 108 178 98Z" fill="#427893"/>
+<path d="M83 124Q98 133 117 134Q115 161 98 154Q84 150 83 124Z" fill="#fff1d5" stroke="#102f4b" stroke-width="5"/>
+<circle cx="103" cy="139" r="9" fill="#102f4b"/>
+<path d="M74 117Q95 132 118 134L119 140Q87 137 74 117Z" fill="#102f4b"/>
+<ellipse cx="82" cy="154" rx="6.6" ry="3.3" fill="#c34430"/>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M83 124Q98 133 117 134Q115 161 98 154Q84 150 83 124Z" fill="#fff1d5" stroke="#102f4b" stroke-width="5"/>
+<circle cx="103" cy="139" r="9" fill="#102f4b"/>
+
+<path d="M74 117Q95 132 118 134L119 140Q87 137 74 117Z" fill="#102f4b"/>
+<ellipse cx="82" cy="154" rx="6.6" ry="3.3" fill="#c34430"/>
+</g>
+<circle cx="128" cy="110" r="15.5" fill="#c34430" stroke="#fff1d5" stroke-width="3"/>
+<circle cx="128" cy="110" r="8.6" fill="#fff1d5"/>
+<path d="M104 163Q126 171 145 159L151 164 147 163Q128 179 104 165Z" fill="#102f4b"/>
+<circle cx="56" cy="185" r="10" fill="#102f4b" stroke="#fff1d5" stroke-width="3.8"/>
+<g transform="translate(84 203) scale(0.7)">
+<path d="M0-11C1-3 2-1 10 0 2 1 1 3 0 11-1 3-2 1-10 0-2-1-1-3 0-11" fill="#214c69"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<circle cx="56" cy="185" r="10" fill="#102f4b" stroke="#fff1d5" stroke-width="3.8"/>
+
+<g transform="translate(84 203) scale(0.7)">
+<path d="M0-11C1-3 2-1 10 0 2 1 1 3 0 11-1 3-2 1-10 0-2-1-1-3 0-11" fill="#214c69"/>
+</g>
+</g>
+<circle cx="128" cy="221" r="12.2" fill="#c34430" stroke="#fff1d5" stroke-width="4"/>
+</g>
+
+
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "poryatlas.github.io",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "test": "node --test",
+    "refresh": "node scripts/refresh.mjs"
+  },
+  "dependencies": { "marked": "15.0.12" }
+}
