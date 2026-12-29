@@ -114,6 +114,13 @@ function interval(dates, zh) {
   return dayMonth(first) + ' – ' + dayMonth(last) + ' ' + last.slice(0, 4)
 }
 
+export function chartLayout(count, mobile) {
+  const row = j => mobile ? 332 + 62*j : 288 + 36.5*j
+  const bottom = row(count - 1)
+  const height = Math.ceil(bottom + (mobile ? 102 : 68))
+  return { row, bottom, height }
+}
+
 export function chart(data, theme, lang) {
   const { rows, values, dates, ticks, peaks, total, active } = data
   const mobile = theme === 'small'
@@ -127,9 +134,7 @@ export function chart(data, theme, lang) {
   const x = i => +((mobile ? 312 : 205) + i * step).toFixed(2)
   const scale = 113 / Math.max(10, ...values)
   const y = i => 213 - Math.round(values[i] * scale)
-  const row = j => mobile ? 332 + 62*j : 288 + 36.5*j
-  const bottom = row(rows.length - 1)
-  const height = Math.ceil(bottom + (mobile ? 102 : 68))
+  const { row, bottom, height } = chartLayout(rows.length, mobile)
   const axisY = mobile ? 278 : 251, axisSize = mobile ? 36 : 20
   const size = mobile ? 39 : 23
   const activity = active + t(active === 1 ? ' active day' : ' active days', ' 个活跃日')

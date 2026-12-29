@@ -5,7 +5,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { parseNote, rss } from '../scripts/content.mjs'
-import { current } from '../scripts/render.mjs'
+import { project, projects } from '../src/projects.mjs'
+import { current, render } from '../scripts/render.mjs'
 
 const sample = `{"title": "A & B", "summary": "One < two", "date": "2026-01-02", "tags": ["sheba"]}
 
@@ -62,12 +63,12 @@ test('standalone bilingual build and local preview keep separate outputs', t => 
   }
 })
 
-test('the public landing page starts with projects and has no empty Writing tab', async () => {
-  const { render } = await import('../scripts/render.mjs')
+test('the public landing page starts with projects and has no empty Writing tab', () => {
   const releases = JSON.parse(readFileSync('src/releases.json'))
   for (const lang of ['en', 'zh']) {
     const page = render({ file: 'index.html', lang, releases, allNotes: [] })
-    assert.equal((page.match(/class="project"/g) || []).length, 5)
+    assert.deepEqual([...page.matchAll(/class="project" href="projects\/([^/]+)/g)].map(m => m[1]),
+      projects.map(p => p.id))
     assert.ok(page.indexOf('class="project"') < page.indexOf('class="release"'))
     assert.doesNotMatch(page, /href="writing\/index.html"/)
     assert.match(page, /rel="canonical" href="https:\/\/poryatlas\.github\.io\/(zh-CN\/)?"/)
@@ -75,5 +76,27 @@ test('the public landing page starts with projects and has no empty Writing tab'
     const withWriting = render({ file: 'index.html', lang, releases, allNotes: [note] })
     assert.match(withWriting, /href="writing\/index.html"/)
     assert.ok(withWriting.indexOf('class="project"') < withWriting.indexOf('class="note '))
+  }
+})
+
+test('Alola shows both design samples, themed artwork and no placeholder release', () => {
+  const selected = project('alola')
+  assert.equal(selected.language, undefined)
+  const index = projects.indexOf(selected)
+  assert.deepEqual(projects.slice(index - 1, index + 2).map(p => p.id), ['devon', 'alola', 'sheba'])
+  for (const lang of ['en', 'zh']) {
+    const options = { lang, allNotes: [], releases: [] }
+    const home = render({ ...options, file: 'index.html' })
+    const page = render({ ...options, file: 'projects/alola/index.html', selected })
+    const stage = lang === 'en' ? 'Design' : '设计中'
+    assert.ok(home.includes(`<h3>Alola</h3><span class="tag">${stage}</span>`))
+    assert.ok(page.includes(`<h2>${stage}</h2>`))
+    assert.match(page, /source data-scene [^>]*alola-moon\.webp"><img [^>]*alola\.webp"/)
+    for (const doc of [home, page, render({ ...options, file: 'updates/index.html' })]) {
+      assert.match(doc, /source data-scene [^>]*alola-moon\.svg"><img [^>]*alola\.svg"/)
+    }
+    for (const variant of ['sun', 'moon']) assert.ok(page.includes('alola-sample-' + variant + '.svg'))
+    assert.ok(page.includes('docs/PALETTE' + (lang === 'en' ? '' : '.zh-CN') + '.md'))
+    assert.doesNotMatch(page, /class="versions"|class="release"|undefined/)
   }
 })
