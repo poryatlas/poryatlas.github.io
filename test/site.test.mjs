@@ -17,6 +17,27 @@ test('validates dates, slugs, Markdown and known project names', () => {
   assert.throws(() => parseNote('first.en.md', sample.replace('01-02','02-30')))
   assert.throws(() => parseNote('first.en.md', sample.replace('sheba','missing')))
 })
+test('generates unique heading anchors, wraps tables, and omits empty related links', () => {
+  const rich = `{"title": "Anchors", "summary": "Heading and table test", "date": "2027-01-01", "tags": []}
+
+## 4. Multi-Model: Evidence
+
+## 4. 多模型协作：证据与策略
+
+## 4. Multi-Model: Evidence
+
+| A | B |
+|---|---|
+| 1 | 2 |`
+  const note = parseNote('anchors.en.md', rich)
+  assert.match(note.html, /<h2 id="4-multi-model-evidence">/)
+  assert.match(note.html, /<h2 id="4-多模型协作证据与策略">/)
+  assert.match(note.html, /<h2 id="4-multi-model-evidence-1">/)
+  assert.match(note.html, /<div class="table-wrap"><table>/)
+  const page = render({ file: 'notes/anchors/index.html', lang: 'en', releases: [], allNotes: [note], note })
+  assert.match(page, /<script src="\.\.\/\.\.\/note\.js" defer><\/script>/)
+  assert.doesNotMatch(page, /class="related"/)
+})
 test('feeds escape text and never include drafts', () => {
   const feed = rss([parseNote('entry.zh.md',sample), parseNote('draft.zh.md', sample, true)], 'zh')
   assert.match(feed, /A &amp; B/)

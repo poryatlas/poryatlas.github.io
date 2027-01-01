@@ -78,10 +78,12 @@ export function render({ file, lang, allNotes, releases, note, selected, history
   let body, title
   if (note) {
     title = note.title
+    const related = note.tags.length
+      ? section(t('Related projects', '相关项目')) + `<div class="related">${note.tags.map(id => `<a href="${link(work(project(id)))}">${emblem(project(id))}${project(id).name}</a>`).join('')}</div>`
+      : ''
     body = `<article>${more(writing, t('All writing', '全部手记'))}<h1>${esc(title)}</h1>
       <div class="meta">${date(note.date)}${note.draft ? `<small>${t('Draft', '样稿')}</small>` : ''}</div>
-      <div class="prose">${note.html}</div>${note.tags.length ? section(t('Related projects', '相关项目')) : ''}
-      <div class="related">${note.tags.map(id => `<a href="${link(work(project(id)))}">${emblem(project(id))}${project(id).name}</a>`).join('')}</div></article>`
+      <div class="prose">${note.html}</div>${related}</article>`
   } else if (selected) {
     title = selected.name
     const related = notes.filter(n => n.tags.includes(selected.id))
@@ -120,7 +122,7 @@ export function render({ file, lang, allNotes, releases, note, selected, history
 <link rel="canonical" href="${site + page.replace(/index\.html$/, '')}"><link rel="alternate" type="application/rss+xml" title="Pory Atlas" href="${link('feed.xml')}">
 <link rel="icon" href="${asset('mark.svg')}"><link rel="stylesheet" href="${asset('site.css')}">
 <script src="${asset('theme.js')}" defer></script>
-${file === activity ? `<script src="${asset('activity.js')}" defer></script>` : ''}</head>
+${file === activity ? `<script src="${asset('activity.js')}" defer></script>` : ''}${note ? `<script src="${asset('note.js')}" defer></script>` : ''}</head>
 <body><a class="skip" href="#content">${t('Skip to content', '跳到正文')}</a>
 <div class="sheet">${header}<main id="content">${body}</main>${footer}</div></body></html>`
 }
