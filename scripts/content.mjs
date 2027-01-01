@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { marked } from 'marked'
+import { Marked } from 'marked'
 import { project } from '../src/projects.mjs'
 
 export const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -8,6 +8,37 @@ export const site = 'https://poryatlas.github.io/'
 export const languages = ['en', 'zh']
 export const prefix = lang => lang === 'zh' ? 'zh-CN/' : ''
 export const postPath = note => 'notes/' + note.slug + '/index.html'
+
+const unesc = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+
+function renderMarkdown(body) {
+  const seen = new Map()
+  const md = new Marked()
+  const baseRenderer = new md.Renderer()
+  md.use({
+    renderer: {
+      heading({ tokens, depth }) {
+        const html = this.parser.parseInline(tokens)
+        const plain = unesc(html.replace(/<[^>]+>/g, ''))
+        const base = plain.trim().toLowerCase()
+          .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+          .replace(/\s+/g, '-')
+        let attr = ''
+        if (base) {
+          const n = seen.get(base) ?? 0
+          seen.set(base, n + 1)
+          attr = ` id="${esc(n ? `${base}-${n}` : base)}"`
+        }
+        return `<h${depth}${attr}>${html}</h${depth}>\n`
+      },
+      table(token) {
+        return `<div class="table-wrap">${baseRenderer.table.call(this, token)}</div>\n`
+      }
+    }
+  })
+  return md.parse(body)
+}
 
 export function parseNote(filename, text, draft) {
   const match = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.(en|zh)\.md$/.exec(filename)
@@ -20,7 +51,7 @@ export function parseNote(filename, text, draft) {
     throw new Error('Invalid metadata or missing Markdown in ' + filename)
   }
   const [, slug, lang] = match
-  return { slug, lang, title, summary, tags, date, draft, html: marked.parse(body) }
+  return { slug, lang, title, summary, tags, date, draft, html: renderMarkdown(body) }
 }
 
 export function loadNotes(preview) {
